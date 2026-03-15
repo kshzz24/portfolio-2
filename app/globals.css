@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 26 24 20;
+  --bg-light: 245 240 235;
+  --surface: 37 32 24;
+  --surface-elevated: 46 40 32;
+  --border: 58 50 40;
+  --border-hover: 77 67 54;
+  --accent-primary: 226 114 91;
+  --accent-secondary: 126 184 162;
+  --accent-tertiary: 212 165 116;
+  --text-primary: 232 224 212;
+  --text-muted: 138 126 112;
+  --glow: rgba(226, 114, 91, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: none;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text-primary));
+  font-family: var(--font-source-serif), serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgb(var(--accent-primary));
+  color: rgb(var(--bg));
+}
+
+/* Scrollbar — hidden for cinematic feel */
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+}
+.noise-overlay svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Section utilities */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-container {
+    padding: 0 2.5rem;
+  }
+}
+
+/* Glass card */
+@layer utilities {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/[0.08] rounded-container;
+  }
+  .glass-card-warm {
+    @apply bg-surface/80 backdrop-blur-md border border-border rounded-container;
+  }
+  .scrollbar-hide {
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, rgb(var(--accent-primary)), rgb(var(--accent-tertiary)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow button */
+.btn-glow {
+  position: relative;
+  transition: all 0.3s ease;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 20px var(--glow), 0 0 40px rgba(226, 114, 91, 0.08);
+}
+
+/* Warm shadow */
+.shadow-warm {
+  box-shadow: 0 4px 24px rgba(26, 24, 20, 0.5), 0 1px 3px rgba(226, 114, 91, 0.05);
+}
+
+/* Dot grid background */
+.dot-grid {
+  background-image: radial-gradient(circle, rgb(var(--border)) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Focus glow for inputs */
+.focus-glow:focus {
+  box-shadow: 0 0 0 1px rgb(var(--accent-primary) / 0.3), 0 0 20px rgb(var(--accent-primary) / 0.08);
+}
+
+/* Elevated shadow */
+.shadow-elevated {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Section divider gradient */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--border)), transparent);
+}
+
+/* Hide cursor on desktop (custom cursor replaces it) */
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* ── CRT Terminal Effects ── */
+.crt-monitor {
+  position: relative;
+}
+
+.crt-bezel {
+  border: 3px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 2px;
+  background: #1a1a1a;
+  box-shadow:
+    inset 0 0 30px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.crt-screen {
+  position: relative;
+  background: #0a0a0a;
+  border-radius: 8px;
+  overflow: hidden;
+  transform: perspective(800px) rotateX(0.5deg);
+  box-shadow: inset 0 0 60px rgba(0, 255, 65, 0.03);
+}
+
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1px,
+    rgba(0, 0, 0, 0.08) 1px,
+    rgba(0, 0, 0, 0.08) 2px
+  );
+  z-index: 10;
+}
+
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.4) 100%);
+  z-index: 10;
+}
+
+@keyframes crt-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.97; }
+}
+
+.crt-flicker {
+  animation: crt-flicker 0.06s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-flicker {
+    animation: none;
+  }
+}
+
+.crt-text {
+  color: #00ff41;
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.4);
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.terminal-cursor {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@media (max-width: 768px) {
+  .crt-screen {
+    transform: none;
+  }
+  .crt-bezel {
+    border-radius: 8px;
+  }
+}
